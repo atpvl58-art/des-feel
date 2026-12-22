@@ -167,7 +167,7 @@ const nominations = [
             { id: '12-0', username: 'Даар / @discprtf', workImg: 'img/works/10-0.webp' },
             { id: '12-1', username: 'Неля / @angeprt', workImg: 'img/works/11-3.png' },
             { id: '12-2', username: 'Лексус / @S7HEAVEN', workImg: 'img/works/12-2.webp' },
-            { id: '12-3', username: 'Инфинити / @MomoRai_port', workImg: 'img/works/9-3.webp' },
+            { id: '12-3', username: 'Анпу / @ANPU7480', workImg: 'img/works/10-8.webp' },
             { id: '12-4', username: 'Алоис / @loisport', workImg: 'img/works/12-4.webp' },
             { id: '12-5', username: 'Орсегий / @orsegiy', workImg: 'img/works/12-5.webp' },
             { id: '12-6', username: 'Мэрилин / @ondamore', workImg: 'img/works/10-4.webp' },
