@@ -182,7 +182,7 @@ const nominations = [
         nominees: [
             { id: '13-0', username: 'Каветах', workImg: 'img/works/13-0.png' },
             { id: '13-1', username: 'Митцуки', workImg: 'img/works/13-1.png' },
-            { id: '13-2', username: 'Гелек', workImg: 'img/works/13-2.png' },
+            { id: '13-2', username: 'Гелик', workImg: 'img/works/13-2.png' },
             { id: '13-3', username: 'Мэрилин', workImg: 'img/works/13-3.png' },
             { id: '13-4', username: 'Инфинити', workImg: 'img/works/13-4.png' },
             { id: '13-5', username: 'Шинцю', workImg: 'img/works/13-5.png' },
