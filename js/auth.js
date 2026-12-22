@@ -8,7 +8,6 @@ import {
 
 let currentUser = null;
 
-// Ждём инициализации Firebase (она происходит в HTML)
 const waitFirebase = setInterval(() => {
   if (window.firebaseReady) {
     clearInterval(waitFirebase);
@@ -19,15 +18,11 @@ const waitFirebase = setInterval(() => {
 function initAuth() {
   const auth = window.firebaseAuth;
 
-  // Слушаем состояние входа
   onAuthStateChanged(auth, (user) => {
     if (user) {
-      // ПРОВЕРКА ПОЧТЫ: если не подтверждена, не пускаем
       if (!user.emailVerified) {
         currentUser = null; 
         updateLoginButton();
-        // Опционально: можно показать сообщение, но только если модалка открыта
-        // showToast('Подтвердите почту по ссылке из письма');
       } else {
         currentUser = { email: user.email, uid: user.uid };
         updateLoginButton();
@@ -38,7 +33,6 @@ function initAuth() {
     }
   });
 
-  // Вешаем обработчики
   const loginBtn = document.getElementById('loginBtn');
   if (loginBtn) loginBtn.addEventListener('click', openAuthModal);
   
@@ -51,13 +45,13 @@ function initAuth() {
   const registerSubmit = document.getElementById('registerSubmitBtn');
   if (registerSubmit) registerSubmit.addEventListener('click', handleRegister);
 
-  // Обработка Enter
   const authInputs = document.querySelectorAll('.auth-input');
   authInputs.forEach(input => {
     input.addEventListener('keypress', (e) => {
       if (e.key === 'Enter') {
-        const activeTab = document.querySelector('.auth-tab.active').dataset.tab;
-        activeTab === 'login' ? handleLogin() : handleRegister();
+        const activeTab = document.querySelector('.auth-tab.active');
+        if (!activeTab) return;
+        activeTab.dataset.tab === 'login' ? handleLogin() : handleRegister();
       }
     });
   });
@@ -85,32 +79,43 @@ async function handleRegister() {
   const email = document.getElementById('regEmail').value.trim();
   const password = document.getElementById('regPassword').value;
   const confirm = document.getElementById('regConfirm').value;
+  const btn = document.getElementById('registerSubmitBtn');
 
   if (!email || !password) return showToast('Заполните все поля');
   if (password !== confirm) return showToast('Пароли не совпадают');
   if (password.length < 6) return showToast('Пароль должен быть не менее 6 символов');
 
+  btn.disabled = true;
+  btn.textContent = 'Создание...';
+
   try {
-    // 1. Создаём пользователя
     const userCredential = await createUserWithEmailAndPassword(window.firebaseAuth, email, password);
-    
-    // 2. Отправляем письмо с подтверждением
     await sendEmailVerification(userCredential.user);
 
-    // 3. Показываем сообщение и СРАЗУ ВЫХОДИМ, чтобы он не мог голосовать
     showToast('Регистрация успешна! Проверьте почту и перейдите по ссылке, чтобы активировать аккаунт.');
-    await signOut(window.firebaseAuth); 
+    await signOut(window.firebaseAuth);
     closeAuthModal();
   } catch (e) {
-    showToast('Ошибка: ' + e.message);
+    if (e.code === 'auth/email-already-in-use') {
+      showToast('Этот email уже зарегистрирован. Войдите.');
+    } else {
+      showToast('Ошибка: ' + e.message);
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Создать аккаунт';
   }
 }
 
 async function handleLogin() {
   const email = document.getElementById('loginEmail').value.trim();
   const password = document.getElementById('loginPassword').value;
+  const btn = document.getElementById('loginSubmitBtn');
 
   if (!email || !password) return showToast('Заполните все поля');
+
+  btn.disabled = true;
+  btn.textContent = 'Вход...';
 
   try {
     await signInWithEmailAndPassword(window.firebaseAuth, email, password);
@@ -118,6 +123,9 @@ async function handleLogin() {
     closeAuthModal();
   } catch (e) {
     showToast('Ошибка: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Войти';
   }
 }
 
@@ -144,6 +152,5 @@ function updateLoginButton() {
   }
 }
 
-// Делаем функции глобальными для HTML (onclick)
 window.switchAuthTab = switchAuthTab;
 window.openAuthModal = openAuthModal;
