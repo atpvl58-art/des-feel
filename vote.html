@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голосование | DES FEEL</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Unbounded:wght@400;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/vote.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+    <div class="hero-bg">
+        <div class="hero-grid"></div>
+        <div class="star-field" id="starField"></div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo" aria-label="DES FEEL — на главную">DES FEEL</a>
+        <nav>
+            <button class="login-btn" id="loginBtn">Войти</button>
+        </nav>
+    </header>
+
+    <main class="vote-main">
+        <div class="vote-header">
+            <p class="vote-eyebrow">des•feel awards</p>
+            <h1 class="vote-title">Голосование</h1>
+            <p class="vote-sub">Выберите до 3 номинантов в каждой номинации</p>
+        </div>
+
+        <div class="vote-layout">
+            <aside class="vote-sidebar">
+                <h2 class="sidebar-title">Номинации</h2>
+                <ul class="nom-nav" id="nomNav"></ul>
+            </aside>
+
+            <section class="vote-content">
+                <div class="vote-content-head">
+                    <h2 id="voteNomTitle" class="vote-nom-title">Номинация</h2>
+                    <span id="voteSelectedCount" class="vote-count">выбрано 0 / 3</span>
+                </div>
+                <div class="nominee-grid" id="nomineeGrid"></div>
+
+                <div class="vote-actions">
+                    <button class="vote-nav-btn" id="votePrev">← Предыдущая</button>
+                    <button class="vote-save-btn" id="voteSave">Сохранить голоса</button>
+                    <button class="vote-nav-btn" id="voteNext">Следующая →</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Модалка регистрации/входа -->
+    <div class="modal-overlay" id="authModal" style="display: none; z-index: 3000;">
+        <div class="modal-content" style="max-width: 400px;">
+            <button class="close-btn" id="closeAuthBtn">&times;</button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Вход</button>
+                <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Регистрация</button>
+            </div>
+
+            <!-- Форма входа -->
+            <div id="loginForm" style="display: block;">
+                <h3 style="margin-bottom: 20px; text-align: center;">Вход</h3>
+                <input type="email" id="loginEmail" class="auth-input" placeholder="Email" style="width: 100%; padding: 12px; margin-bottom: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                <input type="password" id="loginPassword" class="auth-input" placeholder="Пароль" style="width: 100%; padding: 12px; margin-bottom: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                <button id="loginSubmitBtn" class="vote-save-btn" style="width: 100%;">Войти</button>
+            </div>
+
+            <!-- Форма регистрации -->
+            <div id="registerForm" style="display: none;">
+                <h3 style="margin-bottom: 20px; text-align: center;">Регистрация</h3>
+                <input type="email" id="regEmail" class="auth-input" placeholder="Email" style="width: 100%; padding: 12px; margin-bottom: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                <input type="password" id="regPassword" class="auth-input" placeholder="Пароль" style="width: 100%; padding: 12px; margin-bottom: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                <input type="password" id="regConfirm" class="auth-input" placeholder="Повторите пароль" style="width: 100%; padding: 12px; margin-bottom: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                <button id="registerSubmitBtn" class="vote-save-btn" style="width: 100%;">Создать аккаунт</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Сообщение</div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="logo footer-logo">DES FEEL</div>
+                <p class="footer-tagline">главная дизайн премия · 2026</p>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 DES FEEL</span>
+                <span class="footer-legal">Мероприятие является развлекательным</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+      import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+      import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyDfxVtC_z28h8NL_0BOY6h0xtTU1TWWHvc",
+        authDomain: "desfeel-ef925.firebaseapp.com",
+        projectId: "desfeel-ef925",
+        storageBucket: "desfeel-ef925.firebasestorage.app",
+        messagingSenderId: "629242265082",
+        appId: "1:629242265082:web:a3d29ce94f23dadd3a3843",
+        measurementId: "G-DPWHHNZJSF"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      
+      window.firebaseAuth = getAuth(app);
+      window.firebaseDb = getFirestore(app);
+      window.firebaseReady = true;
+    </script>
+
+    <script src="js/data.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/vote.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

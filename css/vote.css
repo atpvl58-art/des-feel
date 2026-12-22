@@ -1,0 +1,393 @@
+/* ================= БАЗА ================= */
+.vote-main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 60px 20px 100px;
+    position: relative;
+    z-index: 1;
+}
+
+.vote-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.vote-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+}
+.vote-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4.5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    line-height: 1.15;
+}
+.vote-sub {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+
+/* ================= LAYOUT ================= */
+.vote-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* ================= САЙДБАР ================= */
+.vote-sidebar {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 24px 20px;
+    position: sticky;
+    top: 100px;
+}
+.sidebar-title {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 18px;
+}
+.nom-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.nom-nav li {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.nom-nav li:hover { background: rgba(255,255,255,0.05); color: var(--text-light); }
+.nom-nav li.active { background: rgba(255,0,255,0.1); color: var(--text-light); }
+.nom-nav li .num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--yellow);
+    min-width: 24px;
+}
+.nom-nav li .done {
+    margin-left: auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--yellow);
+}
+
+/* ================= КОНТЕНТ ================= */
+.vote-content {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 32px;
+}
+.vote-content-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.vote-nom-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+.vote-count {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+/* ================= СЕТКА УЧАСТНИКОВ ================= */
+.nominee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+.nominee-item {
+    background: rgba(255,255,255,0.04);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+.nominee-item:hover { border-color: rgba(255,255,255,0.2); }
+.nominee-item.selected {
+    border-color: var(--yellow);
+    background: rgba(255,255,0,0.06);
+}
+.nominee-item .work-btn {
+    display: block;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #222;
+}
+.nominee-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.nominee-item p {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text-light);
+}
+.nominee-item small {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+}
+.nominee-item .check {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    opacity: 0;
+    transition: 0.2s;
+}
+.nominee-item.selected .check { opacity: 1; }
+
+/* ================= КНОПКИ ================= */
+.vote-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    flex-wrap: wrap;
+}
+.vote-nav-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text-light);
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.vote-nav-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+.vote-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.vote-save-btn {
+    background: var(--gradient-main);
+    color: black;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.25s;
+}
+.vote-save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255,0,255,0.25);
+}
+
+/* ================= ПЛАНШЕТ ================= */
+@media (max-width: 900px) {
+    .vote-main {
+        padding: 36px 16px 80px;
+    }
+    .vote-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .vote-sidebar {
+        position: static;
+        padding: 14px 16px;
+    }
+    .nom-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .nom-nav li {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+    .nom-nav li .done { display: none; }
+    .vote-content {
+        padding: 20px;
+    }
+}
+
+/* ================= ТЕЛЕФОН ================= */
+@media (max-width: 600px) {
+    .vote-main {
+        padding: 28px 12px 70px;
+    }
+    .vote-header {
+        margin-bottom: 24px;
+    }
+    .vote-title {
+        font-size: 1.3rem;
+        line-height: 1.2;
+    }
+    .vote-sub {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+    .vote-eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.3em;
+        margin-bottom: 10px;
+    }
+
+    /* Сайдбар: компактный, номинации — сетка 2 колонки */
+    .vote-sidebar {
+        padding: 12px;
+        border-radius: 14px;
+    }
+    .sidebar-title {
+        font-size: 0.7rem;
+        margin-bottom: 10px;
+    }
+    .nom-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+    .nom-nav li {
+        font-size: 0.75rem;
+        padding: 7px 8px;
+        border-radius: 8px;
+        gap: 6px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .nom-nav li .num {
+        font-size: 0.65rem;
+        min-width: 18px;
+    }
+    .nom-nav li span:not(.num):not(.done) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Контент */
+    .vote-content {
+        padding: 14px;
+        border-radius: 14px;
+    }
+    .vote-content-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+    }
+    .vote-nom-title {
+        font-size: 1.1rem;
+    }
+    .vote-count {
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+    }
+
+    /* Сетка участников — 2 колонки, компактно */
+    .nominee-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .nominee-item {
+        padding: 8px;
+        border-radius: 12px;
+    }
+    .nominee-item .work-btn {
+        margin-bottom: 8px;
+        border-radius: 8px;
+        aspect-ratio: 1 / 1;
+    }
+    .nominee-item p {
+        font-size: 0.72rem;
+        margin-bottom: 2px;
+    }
+    .nominee-item small {
+        font-size: 0.6rem;
+    }
+    .nominee-item .check {
+        margin-top: 4px;
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+    }
+
+    /* Кнопки */
+    .vote-actions {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 20px;
+        padding-top: 16px;
+    }
+    .vote-save-btn {
+        order: -1;
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 0.78rem;
+    }
+    .vote-nav-btn {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 0.78rem;
+    }
+}
+
+/* ================= ОЧЕНЬ УЗКИЙ ЭКРАН ================= */
+@media (max-width: 360px) {
+    .nominee-grid {
+        gap: 6px;
+    }
+    .nominee-item {
+        padding: 6px;
+    }
+    .nominee-item p {
+        font-size: 0.65rem;
+    }
+}

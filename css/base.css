@@ -1,0 +1,176 @@
+/* ================= ПЕРЕМЕННЫЕ ================= */
+:root {
+    --bg-dark: #0a0514;
+    --bg-deep: #05020a;
+    --purple: #8a2be2;
+    --pink: #ff00ff;
+    --yellow: #ffff00;
+    --text-light: #ffffff;
+    --text-dim: #a89cc8;
+    --gradient-main: linear-gradient(135deg, #ff00ff 0%, #ffff00 100%);
+    --font-display: 'Unbounded', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-heading: 'Gloock', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 0, 255, 0.12) 0%, transparent 40%);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+/* ================= HEADER ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10, 5, 20, 0.6);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.5rem;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0; height: 2px;
+    background: var(--gradient-main);
+    transition: width 0.3s;
+}
+
+nav a:hover::after { width: 100%; }
+nav a:hover { color: var(--yellow); }
+
+.login-btn {
+    background: transparent;
+    border: 2px solid var(--yellow);
+    color: var(--yellow);
+    padding: 8px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: var(--yellow);
+    color: black;
+    box-shadow: 0 0 20px var(--yellow);
+}
+
+/* ================= TOAST ================= */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--yellow);
+    color: black;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: 0.3s;
+    pointer-events: none;
+    z-index: 2000;
+}
+
+.toast.show { opacity: 1; bottom: 40px; }
+
+/* ================= ПРИЖАТЬ ФУТЕР К НИЗУ ================= */
+body > header,
+body > main,
+body > section {
+    flex-shrink: 0;
+}
+
+body > footer,
+body > .site-footer {
+    margin-top: auto;
+}
+
+/* ================= HEADER: МОБИЛЬНАЯ АДАПТАЦИЯ ================= */
+@media (max-width: 768px) {
+    header {
+        padding: 14px 16px;
+        gap: 10px;
+    }
+    .logo {
+        font-size: 1.15rem;
+        letter-spacing: 0.03em;
+    }
+    nav {
+        gap: 12px;
+    }
+    nav a {
+        font-size: 0.85rem;
+    }
+    .login-btn {
+        padding: 7px 16px;
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .logo { font-size: 1rem; }
+    .login-btn { padding: 6px 12px; font-size: 0.72rem; }
+}

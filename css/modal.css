@@ -1,0 +1,126 @@
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.modal-content {
+    background: var(--bg-deep);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    padding: 40px;
+    position: relative;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.close-btn {
+    position: absolute;
+    top: 20px; right: 24px;
+    background: none; border: none;
+    color: white; font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: 0.2s;
+}
+.close-btn:hover { color: var(--yellow); transform: rotate(90deg); }
+.modal-title {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+.modal-subtitle {
+    text-align: center;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+.nominee-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+.nominee-card {
+    background: rgba(255,255,255,0.04);
+    padding: 12px;
+    border-radius: 14px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.25s;
+    text-align: center;
+}
+.nominee-card.selected {
+    border-color: var(--yellow);
+    background: rgba(255, 255, 0, 0.06);
+}
+.nominee-card img {
+    width: 100%; height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #333;
+}
+.nominee-card p { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+.nominee-card small { color: var(--text-dim); font-size: 0.7rem; }
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 10px;
+}
+.nav-buttons button {
+    padding: 12px 24px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+.btn-prev { background: #333; color: white; }
+.btn-prev:hover { background: #555; }
+.btn-next { background: var(--yellow); color: black; }
+.btn-next:hover { background: white; }
+
+@media (max-width: 768px) {
+    .modal-content { padding: 24px 16px; }
+    .nav-buttons { flex-direction: column; }
+    .nav-buttons button { width: 100%; }
+}
+/* Табы */
+.auth-tabs {
+    display: flex;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.auth-tab {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    padding: 12px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: 0.2s;
+    border-bottom: 2px solid transparent;
+}
+.auth-tab.active {
+    color: var(--yellow);
+    border-bottom-color: var(--yellow);
+}
+.auth-tab:hover {
+    color: white;
+}

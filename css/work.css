@@ -1,0 +1,103 @@
+.work-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px 100px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.work-header {
+    margin-bottom: 40px;
+}
+.work-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+}
+.work-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.work-image-wrap {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+}
+.work-image {
+    max-width: 100%;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+    object-fit: contain;
+}
+.work-image.error {
+    display: none;
+}
+
+.work-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+.work-back-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text-light);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.work-back-btn:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+}
+
+/* ================= МОБИЛЬНАЯ АДАПТАЦИЯ ================= */
+@media (max-width: 768px) {
+    .work-main {
+        padding: 40px 16px 80px;
+    }
+    .work-header {
+        margin-bottom: 24px;
+    }
+    .work-eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+    }
+    .work-title {
+        font-size: 1.5rem;
+    }
+    .work-image-wrap {
+        padding: 12px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+        min-height: 200px;
+    }
+    .work-image {
+        max-height: 65vh;
+        border-radius: 10px;
+    }
+    .work-back-btn {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 0.85rem;
+    }
+}
