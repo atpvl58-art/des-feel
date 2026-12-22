@@ -124,3 +124,30 @@
 .auth-tab:hover {
     color: white;
 }
+#loginSubmitBtn,
+#registerSubmitBtn {
+    background: var(--gradient-main);
+    color: black;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.25s;
+    width: 100%;
+}
+
+#loginSubmitBtn:hover,
+#registerSubmitBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 0, 255, 0.25);
+}
+
+#loginSubmitBtn:active,
+#registerSubmitBtn:active {
+    transform: translateY(0);
+}
