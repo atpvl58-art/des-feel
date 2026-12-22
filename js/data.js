@@ -85,7 +85,7 @@ const nominations = [
     nominees: [
         { id: '6-0', username: 'Каветах + Рари', workImg: 'img/works/6-0.webp' },
         { id: '6-1', username: 'Мейрд + Лексус', workImg: 'img/works/6-1.webp' },
-        { id: '6-2', username: 'Гриб + Каору', workImg: 'img/works/6-2.webp' },
+        { id: '6-2', username: 'Гриб + Сатира', workImg: 'img/works/6-2.webp' },
         { id: '6-3', username: 'Саша + Лазурь', workImg: 'img/works/6-3.webp' },
         { id: '6-4', username: 'Царапка + Киорио', workImg: 'img/works/6-4.webp' },
         { id: '6-5', username: 'Логан + Вии', workImg: 'img/works/6-5.webp' }
