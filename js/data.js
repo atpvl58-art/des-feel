@@ -153,7 +153,7 @@ const nominations = [
         { id: '11-1', username: 'Лисс / @lisswinnych', workImg: 'img/works/11-1.webp' },
         { id: '11-2', username: 'Адере / @your_des1rre', workImg: 'img/works/7-5.webp' },
         { id: '11-3', username: 'Неля / @angeprt', workImg: 'img/works/11-3.png' },
-        { id: '11-4', username: 'Лазурь / @r1drm', workImg: 'img/works/8-5.webp' },
+        { id: '11-4', username: 'Лазурь / @r1drm', workImg: 'img/works/11-4.jpg' },
         { id: '11-5', username: 'Инфинити / @MomoRai_port', workImg: 'img/works/9-3.webp' },
         { id: '11-6', username: 'Лексус / @S7HEAVEN', workImg: 'img/works/11-6.webp' },
         { id: '11-7', username: 'Логан / @ohanchive', workImg: 'img/works/10-7.webp' },
